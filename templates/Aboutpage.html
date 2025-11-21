@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Budget Tracking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Aboutpage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>💰 Budget Tracking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('loginpage') }}">Log In</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>About Budget Tracking System</h1>
+        <p>Take Control of Your Finances and Manage Your Money Better</p>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>A Budget Tracking System helps people or businesses keep track of their money. It shows how much money comes in, how much is spent, and where the money goes. This system helps users understand their spending habits and manage their finances better.</p>
+        <p>Our platform demonstrates how technology can transform personal finance management. We're committed to helping people take control of their money, avoid overspending, and make better financial decisions.</p>
+    </div>
+
+    <div class="benefits-section">
+        <h2>Key Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>💰 Control Your Money</h3>
+                <p>Track all your income and expenses in one place. Know exactly where your money comes from and where it goes. Take full control of your finances.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🚫 Prevent Overspending</h3>
+                <p>Set budgets and track spending to avoid overspending. Get insights into your spending patterns and make smarter financial decisions.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>⏱️ Save Time</h3>
+                <p>Automated tracking saves hours of manual work. Record transactions in seconds instead of minutes. Focus on what matters most.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📊 Better Planning</h3>
+                <p>View detailed reports and analytics to plan your finances better. Understand your spending habits and make informed decisions.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🛡️ Avoid Money Problems</h3>
+                <p>Stay on top of your finances and avoid unexpected money problems. Plan ahead and save for the future with confidence.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📝 Clear Records</h3>
+                <p>Maintain clear and organized financial records. Generate reports and track your spending by category with ease.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📈 Financial Insights</h3>
+                <p>Get insights into your spending patterns, top categories, and financial trends. Understand where your money goes.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🎯 Goal Setting</h3>
+                <p>Set financial goals and track your progress. See your balance grow over time and achieve your financial objectives.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="values-section">
+        <h2>How It Transforms Financial Management</h2>
+        <div class="values">
+            <div class="value-item">
+                <h3>Before: Manual Tracking</h3>
+                <p>People write down expenses in notebooks or use spreadsheets. This process is time-consuming, error-prone, and difficult to analyze or track trends.</p>
+            </div>
+            <div class="value-item">
+                <h3>Now: Automated Digital System</h3>
+                <p>With our system, just add your income and expenses with a few clicks — everything is tracked, analyzed, and reported automatically. Fast, accurate, and efficient!</p>
+            </div>
+            <div class="value-item">
+                <h3>Key Features</h3>
+                <p>Track income and expenses, categorize transactions, view detailed reports, monitor spending patterns, calculate balance, and much more - all in one place!</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="contact-section">
+        <h2>Get Started Today</h2>
+        <p>Ready to take control of your finances? Join people who are already managing their money efficiently with our Budget Tracking System.</p>
+        <a href="{{ url_for('registerpage') }}" class="btn-primary">Create Free Account</a>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Budget Tracking System. All rights reserved.</p>
+            <p>Empowering people to manage their finances efficiently and take control of their money through technology.</p>
+        </div>
+    </div>
+</body>
+</html>

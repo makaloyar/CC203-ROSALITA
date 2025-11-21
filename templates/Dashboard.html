@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Budget Tracking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Dashboard.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>💰 Budget Tracking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ username }}! 👋</h1>
+            <p class="motivational-text">Take control of your finances and track your spending habits.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" style="border-left: 4px solid #4CAF50;">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(total_income) }}</h3>
+                    <p>Total Income</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #f44336;">
+                <div class="stat-icon">💸</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(total_expenses) }}</h3>
+                    <p>Total Expenses</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid {% if balance >= 0 %}#2196F3{% else %}#f44336{% endif %};">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(balance) }}</h3>
+                    <p>Current Balance</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #4CAF50;">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(month_income) }}</h3>
+                    <p>This Month Income</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #f44336;">
+                <div class="stat-icon">📉</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(month_expenses) }}</h3>
+                    <p>This Month Expenses</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Income Form -->
+        <div class="card">
+            <h2>➕ Add Income</h2>
+            <form action="{{ url_for('create_income') }}" method="POST" class="habit-form">
+                <div class="form-row">
+                    <input type="number" name="amount" step="0.01" min="0.01" placeholder="Amount" required>
+                    <select name="category_id" required>
+                        <option value="">Select Category</option>
+                        {% for category in income_categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="date" name="transaction_date" value="{{ today_date }}" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" name="description" placeholder="Description (optional)">
+                    <button type="submit" class="btn-primary">Add Income</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add Expense Form -->
+        <div class="card">
+            <h2>➖ Add Expense</h2>
+            <form action="{{ url_for('create_expense') }}" method="POST" class="habit-form">
+                <div class="form-row">
+                    <input type="number" name="amount" step="0.01" min="0.01" placeholder="Amount" required>
+                    <select name="category_id" required>
+                        <option value="">Select Category</option>
+                        {% for category in expense_categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="date" name="transaction_date" value="{{ today_date }}" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" name="description" placeholder="Description (optional)">
+                    <button type="submit" class="btn-primary">Add Expense</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Top Spending Categories -->
+        {% if top_categories %}
+        <div class="card">
+            <h2>📊 Top Spending Categories</h2>
+            <div class="habits-grid">
+                {% for category_name, amount in top_categories %}
+                <div class="habit-card" style="border-left: 4px solid #f44336;">
+                    <div class="habit-header">
+                        <h3>{{ category_name }}</h3>
+                    </div>
+                    <div class="habit-stats">
+                        <span class="stat-badge">${{ "%.2f"|format(amount) }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Income -->
+        {% if recent_incomes %}
+        <div class="card">
+            <h2>💰 Recent Income</h2>
+            <div class="activity-list">
+                {% for income in recent_incomes %}
+                <div class="activity-item" style="border-left: 4px solid #4CAF50;">
+                    <span class="activity-icon">💰</span>
+                    <div class="activity-content">
+                        <strong>${{ "%.2f"|format(income.amount) }}</strong>
+                        <span class="activity-date">
+                            {{ income.category.name }}
+                            {% if income.description %} - {{ income.description }}{% endif %}<br>
+                            Date: {{ income.transaction_date.strftime('%B %d, %Y') }}
+                        </span>
+                    </div>
+                    <form action="{{ url_for('delete_income', income_id=income.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this income?');">
+                        <button type="submit" class="btn-delete">🗑️ Delete</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Expenses -->
+        {% if recent_expenses %}
+        <div class="card">
+            <h2>💸 Recent Expenses</h2>
+            <div class="activity-list">
+                {% for expense in recent_expenses %}
+                <div class="activity-item" style="border-left: 4px solid #f44336;">
+                    <span class="activity-icon">💸</span>
+                    <div class="activity-content">
+                        <strong>${{ "%.2f"|format(expense.amount) }}</strong>
+                        <span class="activity-date">
+                            {{ expense.category.name }}
+                            {% if expense.description %} - {{ expense.description }}{% endif %}<br>
+                            Date: {{ expense.transaction_date.strftime('%B %d, %Y') }}
+                        </span>
+                    </div>
+                    <form action="{{ url_for('delete_expense', expense_id=expense.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this expense?');">
+                        <button type="submit" class="btn-delete">🗑️ Delete</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Change Password -->
+        <div class="card">
+            <h2>Account Settings</h2>
+            <form action="{{ url_for('change_password') }}" method="POST" class="settings-form">
+                <h3>Change Password</h3>
+                <input type="password" name="current_password" placeholder="Current Password" required>
+                <input type="password" name="new_password" placeholder="New Password" required>
+                <button type="submit" class="btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Budget Tracking System. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

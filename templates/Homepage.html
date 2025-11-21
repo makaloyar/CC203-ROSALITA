@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracking System - Take Control of Your Finances</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Homepage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>💰 Budget Tracking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('loginpage') }}">Log In</a>
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>Budget Tracking System</h1>
+        <p class="banner-subtitle">Take control of your money and track your spending habits</p>
+        <a href="{{ url_for('registerpage') }}" class="btn btn-primary">Get Started Free</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="max-width:800px;margin:20px auto;padding:12px 16px;border-radius:8px;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="features-section">
+        <h2>Why Choose Budget Tracking System?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Control Your Money</h3>
+                <p>Track all your income and expenses in one place. Know exactly where your money comes from and where it goes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚫</div>
+                <h3>Prevent Overspending</h3>
+                <p>Set budgets and track spending to avoid overspending. Get alerts when you're approaching your limits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Save Time</h3>
+                <p>Automated tracking saves hours of manual work. Record transactions in seconds with our simple interface.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Better Planning</h3>
+                <p>View detailed reports and analytics to plan your finances better. Make informed decisions about your money.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Avoid Money Problems</h3>
+                <p>Stay on top of your finances and avoid unexpected money problems. Plan ahead and save for the future.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Clear Records</h3>
+                <p>Maintain clear and organized financial records. Generate reports and track your spending by category.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Add Income</h3>
+                <p>Record all your income sources - salary, freelance work, investments, and more. Track where your money comes from.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Track Expenses</h3>
+                <p>Record all your expenses by category - food, transportation, bills, entertainment, and more. Know exactly where your money goes.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Monitor Balance</h3>
+                <p>See your current balance, monthly income, and expenses at a glance. Understand your financial health instantly.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Analyze & Plan</h3>
+                <p>View detailed reports, spending patterns, and category breakdowns to make better financial decisions.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 0;">
+        <h2 style="color: white;">Before vs. Now</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">📝</div>
+                <h3>Before: Manual Tracking</h3>
+                <p>People write down expenses in notebooks or use spreadsheets. It's time-consuming, easy to forget, and hard to analyze.</p>
+            </div>
+            <div class="feature-card" style="background: rgba(255, 255, 255, 0.1); color: white;">
+                <div class="feature-icon">💻</div>
+                <h3>Now: Automated System</h3>
+                <p>With our system, just add your income and expenses with a few clicks — everything is tracked and analyzed automatically!</p>
+            </div>
+        </div>
+    </div>
+   
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Budget Tracking System. All rights reserved.</p>
+            <div class="office">
+                <h3>About</h3>
+                <p>Empowering people to manage their finances efficiently and take control of their money through technology.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

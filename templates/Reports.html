@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Budget Tracking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Dashboard.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>💰 Budget Tracking System</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="welcome-section">
+            <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+            <h1>Financial Reports & Analytics 📊</h1>
+            <p class="motivational-text">Comprehensive insights into your financial health</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" style="border-left: 4px solid #4CAF50;">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(total_income) }}</h3>
+                    <p>Total Income</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #f44336;">
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(total_expenses) }}</h3>
+                    <p>Total Expenses</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid {% if balance >= 0 %}#2196F3{% else %}#f44336{% endif %};">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(balance) }}</h3>
+                    <p>Current Balance</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #4CAF50;">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(month_income) }}</h3>
+                    <p>This Month Income</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #f44336;">
+                <div class="stat-icon">📉</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(month_expenses) }}</h3>
+                    <p>This Month Expenses</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #2196F3;">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(year_income) }}</h3>
+                    <p>This Year Income</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #f44336;">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3>${{ "%.2f"|format(year_expenses) }}</h3>
+                    <p>This Year Expenses</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expenses by Category -->
+        {% if expenses_by_category %}
+        <div class="card">
+            <h2>💸 Expenses by Category</h2>
+            <div class="activity-list">
+                {% for category_name, amount in expenses_by_category.items()|sort(attribute='1', reverse=True) %}
+                <div class="activity-item" style="border-left: 4px solid #f44336;">
+                    <span class="activity-icon">💸</span>
+                    <div class="activity-content">
+                        <strong>{{ category_name }}</strong>
+                        <span class="activity-date">
+                            Total: <strong>${{ "%.2f"|format(amount) }}</strong>
+                            {% if total_expenses > 0 %}
+                                ({{ "%.1f"|format((amount / total_expenses) * 100) }}% of total expenses)
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Income by Category -->
+        {% if income_by_category %}
+        <div class="card">
+            <h2>💰 Income by Category</h2>
+            <div class="activity-list">
+                {% for category_name, amount in income_by_category.items()|sort(attribute='1', reverse=True) %}
+                <div class="activity-item" style="border-left: 4px solid #4CAF50;">
+                    <span class="activity-icon">💰</span>
+                    <div class="activity-content">
+                        <strong>{{ category_name }}</strong>
+                        <span class="activity-date">
+                            Total: <strong>${{ "%.2f"|format(amount) }}</strong>
+                            {% if total_income > 0 %}
+                                ({{ "%.1f"|format((amount / total_income) * 100) }}% of total income)
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Recent Transactions -->
+        {% if recent_transactions %}
+        <div class="card">
+            <h2>📋 Recent Transactions</h2>
+            <div class="activity-list">
+                {% for transaction in recent_transactions %}
+                <div class="activity-item" style="border-left: 4px solid {% if transaction.type == 'income' %}#4CAF50{% else %}#f44336{% endif %};">
+                    <span class="activity-icon">{% if transaction.type == 'income' %}💰{% else %}💸{% endif %}</span>
+                    <div class="activity-content">
+                        <strong>${{ "%.2f"|format(transaction.amount) }} - {{ transaction.category }}</strong>
+                        <span class="activity-date">
+                            {% if transaction.description %}{{ transaction.description }}<br>{% endif %}
+                            Date: {{ transaction.date.strftime('%B %d, %Y') }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Budget Tracking System. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
